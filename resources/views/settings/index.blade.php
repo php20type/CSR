@@ -36,7 +36,7 @@
                     <tr>
                         <th>Amount</th>
                         <th>Release Date</th>
-                        <th>Fund Owner</th>
+                        <th>Donated By</th>
                         <th>Added By</th>
                         <th>Actions</th>
                     </tr>
@@ -82,7 +82,7 @@
                                                     <input type="number" name="amount" class="form-control" value="{{ $fund->amount }}" required>
                                                 </div>
                                                 <div class="mb-3">
-                                                    <label for="fund_owner" class="form-label">Fund Owner</label>
+                                                    <label for="fund_owner" class="form-label">Donated By</label>
                                                     <input type="text" name="fund_owner" class="form-control" value="{{ $fund->fund_owner }}" required>
                                                 </div>
                                                 <div class="mb-3">
@@ -130,7 +130,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label for="fund_owner" class="form-label">Fund Owner</label>
+                        <label for="fund_owner" class="form-label">Donated By</label>
                         <input type="text" name="fund_owner" id="fund_owner" class="form-control" required>
                     </div>
                     <div class="mb-3">
