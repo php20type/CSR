@@ -115,8 +115,8 @@ class NGOController extends Controller
             NGOApproval::create(['ngo_id' => $id, 'admin_id' => $adminId]);
         }
 
-        // If all 3 admins approved, update status to "approved"
-        if ($ngo->approvals()->count() == 3) {
+        // If both admins approved, update status to "approved"
+        if ($ngo->approvals()->count() == 2) {
             $ngo->update(['status' => 'approved']);
         }
 
