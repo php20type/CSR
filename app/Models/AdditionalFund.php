@@ -10,6 +10,7 @@ class AdditionalFund extends Model
     use HasFactory;
     protected $fillable = [
         'added_by',
+        'fund_owner',
         'amount',
         'release_date',
         'note',

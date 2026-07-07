@@ -36,6 +36,7 @@
                     <tr>
                         <th>Amount</th>
                         <th>Release Date</th>
+                        <th>Fund Owner</th>
                         <th>Added By</th>
                         <th>Actions</th>
                     </tr>
@@ -45,6 +46,7 @@
                         <tr>
                             <td>{{ number_format($fund->amount, 2) }}</td>
                             <td>{{ \Carbon\Carbon::parse($fund->release_date)->format('d M Y') }}</td>
+                            <td>{{ $fund->fund_owner ?? 'N/A' }}</td>
                             <td>{{ $fund->user->name ?? 'N/A' }}</td>
                             <td>
                                 <!-- Edit button -->
@@ -78,6 +80,10 @@
                                                 <div class="mb-3">
                                                     <label for="amount" class="form-label">Amount</label>
                                                     <input type="number" name="amount" class="form-control" value="{{ $fund->amount }}" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="fund_owner" class="form-label">Fund Owner</label>
+                                                    <input type="text" name="fund_owner" class="form-control" value="{{ $fund->fund_owner }}" required>
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="release_date" class="form-label">Release Date</label>
@@ -123,6 +129,10 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="fund_owner" class="form-label">Fund Owner</label>
+                        <input type="text" name="fund_owner" id="fund_owner" class="form-control" required>
+                    </div>
                     <div class="mb-3">
                         <label for="amount" class="form-label">Amount</label>
                         <input type="number" name="amount" id="amount" class="form-control" required>

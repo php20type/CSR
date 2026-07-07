@@ -47,6 +47,7 @@ class SettingController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'fund_owner' => 'required|string|max:255',
             'amount' => 'required|numeric|min:1',
             'release_date' => 'required|date',
             'note' => 'nullable|string',
@@ -54,6 +55,7 @@ class SettingController extends Controller
 
         AdditionalFund::create([
             'added_by' => Auth::id(),
+            'fund_owner' => $request->fund_owner,
             'amount' => $request->amount,
             'release_date' => $request->release_date,
             'note' => $request->note,
@@ -64,10 +66,19 @@ class SettingController extends Controller
 
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'fund_owner' => 'required|string|max:255',
+            'amount' => 'required|numeric|min:1',
+            'release_date' => 'required|date',
+            'note' => 'nullable|string',
+        ]);
+
         $fund = AdditionalFund::findOrFail($id);
         $fund->update([
+            'fund_owner' => $request->fund_owner,
             'amount' => $request->amount,
             'release_date' => $request->release_date,
+            'note' => $request->note,
         ]);
 
         return redirect()->back()->with('success', 'Additional Fund updated successfully.');
